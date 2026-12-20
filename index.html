@@ -1,128 +1,275 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f8c9d9">
+  <meta name="description" content="Undangan kecil untuk Rista ♡">
+  <meta property="og:title" content="A Little Invitation for Rista ♡">
+  <meta property="og:description" content="Ada undangan kecil untukmu. Ketuk amplopnya ya.">
   <title>A Little Invitation for Rista ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+
   <style>
-    :root{
-      --pink:#f4b8cc; --pink2:#f9dce6; --pink3:#fff1f5;
-      --rose:#c65f86; --deep:#8f4564; --ink:#59434d;
-      --cream:#fffaf8; --white:#fff; --line:#f0d4df;
-      --shadow:0 18px 50px rgba(173,91,124,.15);
+    /* ================= 1. Variabel & dasar ================= */
+    :root {
+      --ink: #59434d;
+      --deep: #8f4564;
+      --rose: #c65f86;
+      --muted: #947785;
+      --blush: #fff1f5;
+      --line: #f0d4df;
+      --btn: #c96f91;
+      --btn-hover: #b95d82;
+      --radius-card: 24px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --shadow: 0 18px 50px rgba(173, 91, 124, .15);
+      color-scheme: light;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0; min-height:100vh; color:var(--ink);
-      font-family:Georgia,"Times New Roman",serif;
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: var(--serif);
+      background-color: #fce2eb;
       background:
-        radial-gradient(circle at 12% 15%,rgba(255,255,255,.9) 0 2px,transparent 3px),
-        radial-gradient(circle at 82% 28%,rgba(255,255,255,.8) 0 2px,transparent 3px),
-        linear-gradient(145deg,#fff5f7,#fce2eb 48%,#fff8f6);
-      background-size:90px 90px,120px 120px,auto;
-      overflow-x:hidden;
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, .9) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 28%, rgba(255, 255, 255, .8) 0 2px, transparent 3px),
+        linear-gradient(145deg, #fff5f7, #fce2eb 48%, #fff8f6);
+      background-size: 90px 90px, 120px 120px, auto;
     }
-    button,input,textarea{font:inherit}
-    .floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-    .floaties span{position:absolute;opacity:.45;animation:drift 9s ease-in-out infinite}
-    .floaties span:nth-child(1){left:7%;top:20%;font-size:22px}
-    .floaties span:nth-child(2){right:8%;top:12%;font-size:18px;animation-delay:2s}
-    .floaties span:nth-child(3){left:12%;bottom:13%;font-size:17px;animation-delay:4s}
-    .floaties span:nth-child(4){right:13%;bottom:18%;font-size:24px;animation-delay:1s}
-    @keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(9deg)}}
-    .wrap{position:relative;z-index:1;width:min(720px,92%);margin:0 auto;padding:34px 0 56px}
-    .topline{text-align:center;color:var(--rose);font:600 10px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;margin:5px 0 18px}
-    .hero{text-align:center;padding:12px 12px 25px}
-    .tiny{font-size:14px;color:var(--rose);letter-spacing:2px}
-    h1{font-size:clamp(36px,8vw,62px);font-weight:normal;line-height:1.04;color:var(--deep);margin:12px 0 8px;font-style:italic}
-    .subtitle{font-size:15px;color:#9d7182;letter-spacing:.4px}
-    .envelope-area{display:flex;justify-content:center;perspective:1000px;margin:25px auto 12px}
-    .envelope{position:relative;width:min(330px,84vw);height:210px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 14px 18px rgba(168,83,116,.18));transition:transform .25s}
-    .envelope:hover{transform:translateY(-4px)}
-    .env-back{position:absolute;inset:0;background:#f1a9c2;border-radius:12px}
-    .env-paper{position:absolute;left:9%;right:9%;top:12px;height:175px;background:#fffdfc;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform .8s ease;z-index:1}
-    .env-paper b{font-size:22px;font-weight:normal;font-style:italic;color:var(--deep)}
-    .env-paper small{font:11px Arial,sans-serif;letter-spacing:2px;color:#b77a91;margin-top:8px}
-    .env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f7c3d4,#e99db8);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:12px;z-index:2}
-    .env-flap{position:absolute;inset:0;background:#f9d7e2;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s ease;z-index:3}
-    .seal{position:absolute;z-index:4;left:50%;top:55%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#c96f91;color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 3px 8px #b86a8866;transition:opacity .3s}
-    .envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
-    .envelope.open .env-paper{transform:translateY(-110px);transition-delay:.25s}
-    .envelope.open .seal{opacity:0}
-    .tap{font:12px Arial,sans-serif;color:#a8798b}
-    .card{background:rgba(255,255,255,.88);border:1px solid rgba(238,194,210,.9);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:var(--shadow);margin:18px 0;backdrop-filter:blur(8px)}
-    .hidden{display:none}
-    .card.show{display:block;animation:rise .7s ease both}
-    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-    .eyebrow{text-align:center;color:#c17895;font:600 10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase}
-    h2{text-align:center;color:var(--deep);font-size:30px;font-weight:normal;font-style:italic;margin:9px 0 18px}
-    .letter{font-size:16px;line-height:1.85}
-    .letter .dear{font-size:24px;color:var(--deep);font-style:italic;margin-bottom:8px}
-    .datebox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
-    .dateitem{background:var(--pink3);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:center}
-    .dateitem small{display:block;font:10px Arial,sans-serif;letter-spacing:1.6px;color:#b47a90;margin-bottom:7px}
-    .dateitem strong{font-size:15px;font-weight:normal;color:var(--deep)}
-    .timeline{margin-top:20px;position:relative}
-    .event{display:grid;grid-template-columns:74px 34px 1fr;gap:8px;align-items:start;padding:12px 0}
-    .time{font:12px Arial,sans-serif;color:#b15f80;padding-top:4px;text-align:right}
-    .dot{width:28px;height:28px;border-radius:50%;background:#fbe5ed;border:1px solid #efc3d3;color:#bd6b8b;display:grid;place-items:center;font-size:13px;margin:auto;position:relative}
-    .event:not(:last-child) .dot:after{content:"";position:absolute;top:27px;height:35px;width:1px;background:#e9bfd0}
-    .event-title{font-size:17px;color:var(--deep);margin-bottom:4px}
-    .event-desc{font:13px/1.55 Arial,sans-serif;color:#947785}
-    .note{font:12px/1.6 Arial,sans-serif;background:#fff3f7;border-radius:13px;padding:13px 15px;color:#9b7181;margin-top:18px}
-    .pref-intro{text-align:center;font:13px/1.6 Arial,sans-serif;color:#987888;margin:-5px 0 20px}
-    .field{margin:15px 0}
-    label{display:block;color:var(--deep);font-size:15px;margin-bottom:7px}
-    input,textarea{width:100%;border:1px solid #edcbd8;border-radius:12px;padding:12px 13px;background:#fffafb;color:var(--ink);outline:none;font:13px Arial,sans-serif}
-    input:focus,textarea:focus{border-color:#d98eaa;box-shadow:0 0 0 3px #fbe5ed}
-    textarea{resize:vertical;min-height:75px}
-    .choices{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{border:1px solid #edcbd8;background:#fff8fa;color:#956579;border-radius:999px;padding:9px 13px;font:12px Arial,sans-serif;cursor:pointer;transition:.2s}
-    .chip.selected{background:#eaaac1;color:#fff;border-color:#eaaac1}
-    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-    .btn{border:0;border-radius:999px;padding:12px 21px;background:#c96f91;color:#fff;cursor:pointer;font:13px Arial,sans-serif;box-shadow:0 7px 15px #c96f9130;transition:.2s}
-    .btn:hover{transform:translateY(-2px);background:#b95d82}
-    .btn.secondary{background:#fff0f5;color:#a85f7d;border:1px solid #efcad8;box-shadow:none}
-    .footer{text-align:center;color:#b18596;font:12px Arial,sans-serif;margin:28px 0 5px}
-    .toast{display:none;text-align:center;background:#fff0f5;color:#985a75;padding:12px;border-radius:12px;font:12px Arial,sans-serif;margin-top:15px}
-    .toast.show{display:block}
-    @media(max-width:480px){
-      .wrap{width:92%;padding-top:22px}
-      .card{border-radius:19px}
-      .event{grid-template-columns:62px 30px 1fr;gap:6px}
-      .time{font-size:11px}
-      .event-title{font-size:16px}
-      .datebox{gap:7px}
-      .dateitem{padding:12px 7px}
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+
+    /* ================= 2. Tata letak ================= */
+    .floaties {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0; overflow: hidden; pointer-events: none;
     }
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .floaties span { position: absolute; opacity: .45; animation: drift 9s ease-in-out infinite; }
+    .floaties span:nth-child(1) { left: 7%;   top: 20%;    font-size: 22px; }
+    .floaties span:nth-child(2) { right: 8%;  top: 12%;    font-size: 18px; animation-delay: 2s; }
+    .floaties span:nth-child(3) { left: 12%;  bottom: 13%; font-size: 17px; animation-delay: 4s; }
+    .floaties span:nth-child(4) { right: 13%; bottom: 18%; font-size: 24px; animation-delay: 1s; }
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50%      { transform: translateY(-18px) rotate(9deg); }
+    }
+
+    .wrap {
+      position: relative; z-index: 1;
+      width: 92%; max-width: 720px;
+      margin: 0 auto; padding: 34px 0 56px;
+    }
+    .topline {
+      margin: 5px 0 18px; text-align: center; text-transform: uppercase;
+      color: var(--rose); font: 600 10px/1.5 var(--sans); letter-spacing: 3px;
+    }
+    .footer { margin: 28px 0 5px; text-align: center; color: #b18596; font: 12px var(--sans); }
+
+    /* ================= 3. Hero & amplop ================= */
+    .hero { padding: 12px 12px 25px; text-align: center; }
+    .tiny { color: var(--rose); font-size: 14px; letter-spacing: 2px; }
+    h1 {
+      margin: 12px 0 8px;
+      color: var(--deep); font-size: 44px; font-size: clamp(36px, 8vw, 62px);
+      font-weight: normal; font-style: italic; line-height: 1.04;
+    }
+    .subtitle { color: #9d7182; font-size: 15px; letter-spacing: .4px; }
+    .tap { color: #a8798b; font: 12px var(--sans); }
+
+    .envelope-area {
+      display: flex; justify-content: center;
+      -webkit-perspective: 1000px; perspective: 1000px;
+      margin: 25px auto 12px;
+      transition: margin-top .8s ease;
+    }
+    /* beri ruang agar kertas yang meluncur keluar tidak menimpa judul */
+    .hero.is-open .envelope-area { margin-top: 100px; }
+
+    .envelope {
+      position: relative; display: block;
+      width: 84vw; max-width: 330px; height: 210px; padding: 0;
+      border: 0; background: transparent; cursor: pointer;
+      -webkit-appearance: none; appearance: none;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      filter: drop-shadow(0 14px 18px rgba(168, 83, 116, .18));
+      transition: transform .25s;
+    }
+    .envelope:hover { transform: translateY(-4px); }
+    .env-back, .env-front, .env-flap {
+      display: block; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    }
+    .env-back { background: #f1a9c2; border-radius: 12px; }
+    .env-paper {
+      position: absolute; left: 9%; right: 9%; top: 12px; z-index: 1; height: 175px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #fffdfc; border-radius: 7px;
+      transition: transform .8s ease;
+    }
+    .env-paper b { color: var(--deep); font-size: 22px; font-weight: normal; font-style: italic; }
+    .env-paper small { margin-top: 8px; color: #b77a91; font: 11px var(--sans); letter-spacing: 2px; }
+    .env-front {
+      z-index: 2; border-radius: 12px;
+      background: linear-gradient(145deg, #f7c3d4, #e99db8);
+      -webkit-clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+    }
+    .env-flap {
+      z-index: 3; background: #f9d7e2;
+      -webkit-clip-path: polygon(0 0, 100% 0, 50% 58%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      -webkit-transform-origin: top; transform-origin: top;
+      transition: transform .7s ease;
+    }
+    .seal {
+      position: absolute; z-index: 4; left: 50%; top: 55%;
+      width: 48px; height: 48px; display: grid; place-items: center;
+      transform: translate(-50%, -50%);
+      color: #fff; font-size: 23px; border-radius: 50%; background: var(--btn);
+      box-shadow: 0 3px 8px rgba(184, 106, 136, .4);
+      transition: opacity .3s;
+    }
+    .envelope.open .env-flap  { transform: rotateX(180deg); z-index: 0; }
+    .envelope.open .env-paper { transform: translateY(-110px); transition-delay: .25s; }
+    .envelope.open .seal      { opacity: 0; }
+
+    /* ================= 4. Kartu ================= */
+    .card {
+      margin: 18px 0; padding: 34px; padding: clamp(20px, 5vw, 34px);
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(238, 194, 210, .9); border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .card.show { animation: rise .7s ease both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .eyebrow {
+      text-align: center; text-transform: uppercase;
+      color: #c17895; font: 600 10px var(--sans); letter-spacing: 2.5px;
+    }
+    h2 {
+      margin: 9px 0 18px; text-align: center;
+      color: var(--deep); font-size: 30px; font-weight: normal; font-style: italic;
+    }
+
+    /* ================= 5. Surat, tanggal, jadwal ================= */
+    .letter { font-size: 16px; line-height: 1.85; }
+    .letter p { margin: 0 0 1em; }
+
+    .datebox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0; }
+    .dateitem {
+      padding: 14px; text-align: center;
+      background: var(--blush); border: 1px solid var(--line); border-radius: 15px;
+    }
+    .dateitem small { display: block; margin-bottom: 7px; color: #b47a90; font: 10px var(--sans); letter-spacing: 1.6px; }
+    .dateitem strong { color: var(--deep); font-size: 15px; font-weight: normal; }
+
+    .timeline { --time: 74px; --dot: 34px; --gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .event {
+      position: relative; padding: 12px 0;
+      display: grid; grid-template-columns: var(--time) var(--dot) 1fr; column-gap: var(--gap); align-items: start;
+    }
+    /* garis penghubung antar titik, mengikuti tinggi tiap baris */
+    .event:not(:last-child)::before {
+      content: ""; position: absolute; top: 40px; bottom: -12px; width: 1px;
+      left: calc(var(--time) + var(--gap) + var(--dot) / 2);
+      background: #e9bfd0;
+    }
+    .time { padding-top: 4px; text-align: right; color: #b15f80; font: 12px var(--sans); }
+    .dot {
+      position: relative; z-index: 1; justify-self: center;
+      width: 28px; height: 28px; display: grid; place-items: center;
+      color: #bd6b8b; font-size: 13px; border-radius: 50%;
+      background: #fbe5ed; border: 1px solid #efc3d3;
+    }
+    .event-title { margin-bottom: 4px; color: var(--deep); font-size: 17px; }
+    .event-desc { color: var(--muted); font: 13px/1.55 var(--sans); }
+    .note {
+      margin-top: 18px; padding: 13px 15px;
+      color: #9b7181; font: 12px/1.6 var(--sans);
+      background: #fff3f7; border-radius: 13px;
+    }
+
+    /* ================= 6. Penutup (arahan ke WhatsApp) ================= */
+    .closing { text-align: center; }
+    .closing p { margin: 0 auto 14px; max-width: 34em; font-size: 16px; line-height: 1.85; }
+    .closing .reply-hint {
+      padding: 13px 15px; color: #9b7181; font: 13px/1.7 var(--sans);
+      background: #fff3f7; border-radius: 13px;
+    }
+    .closing .reply-hint em { display: block; color: var(--deep); font: italic 15px/1.8 var(--serif); }
+    .closing .sign { margin: 18px auto 0; color: #b18596; font: 12px var(--sans); }
+    .btn {
+      display: inline-block; margin-top: 6px; padding: 12px 22px;
+      color: #fff; font: 13px var(--sans); text-decoration: none;
+      background: var(--btn); border-radius: 999px;
+      box-shadow: 0 7px 15px rgba(201, 111, 145, .19);
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: .2s;
+    }
+    .btn:hover { background: var(--btn-hover); transform: translateY(-2px); }
+
+    /* ================= 7. Responsif & aksesibilitas ================= */
+    @media (max-width: 480px) {
+      .wrap { padding-top: 22px; }
+      .card { border-radius: 19px; }
+      .timeline { --time: 62px; --dot: 30px; --gap: 6px; }
+      .time { font-size: 11px; }
+      .event-title { font-size: 16px; }
+      .datebox { gap: 7px; }
+      .dateitem { padding: 12px 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
+
 <body>
   <div class="floaties" aria-hidden="true"><span>♡</span><span>✿</span><span>♡</span><span>✧</span></div>
+
   <main class="wrap">
     <div class="topline">A little something made with care</div>
-    <header class="hero">
+
+    <!-- Hero + amplop -->
+    <header class="hero" id="hero">
       <div class="tiny">♡ for someone lovely ♡</div>
       <h1>A Day to Remember</h1>
       <div class="subtitle">a little invitation for Rista</div>
+
       <div class="envelope-area">
-        <button class="envelope" id="envelope" aria-label="Buka amplop undangan">
-          <div class="env-back"></div>
-          <div class="env-paper"><b>Dear Rista,</b><small>YOU'RE INVITED</small></div>
-          <div class="env-front"></div>
-          <div class="env-flap"></div>
-          <div class="seal">♡</div>
+        <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-label="Buka amplop undangan">
+          <span class="env-back"></span>
+          <span class="env-paper"><b>Dear Rista,</b><small>YOU'RE INVITED</small></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="seal" aria-hidden="true">♡</span>
         </button>
       </div>
-      <div class="tap" id="tapText">Ketuk amplopnya untuk membuka undangan ♡</div>
+      <div class="tap" id="tapText" aria-live="polite">Ketuk amplopnya untuk membuka undangan ♡</div>
     </header>
 
-    <section class="card hidden" id="invitation">
+    <!-- Undangan & jadwal -->
+    <section class="card" id="invitation" hidden>
       <div class="eyebrow">a personal invitation</div>
       <h2>Dear Rista,</h2>
+
       <div class="letter">
         <p>Saya sebenarnya sudah menyiapkan rencana kecil kalau kamu berkenan meluangkan waktu bersama saya tanggal 26 Desember nanti. Hehe, kali ini saya sudah coba menyusun waktunya supaya kita bisa menikmati waktu bersama tanpa harus terburu-buru.</p>
         <p>Saya ingin hari itu menjadi waktu sederhana untuk makan enak, ngobrol santai, mencoba hal-hal kecil, dan membuat kenangan yang bisa kita simpan.</p>
@@ -136,128 +283,92 @@
 
       <div class="eyebrow">our little itinerary</div>
       <h2>A plan for the day</h2>
-      <div class="timeline">
-        <div class="event"><div class="time">12.15</div><div class="dot">♡</div><div><div class="event-title">Let's meet</div><div class="event-desc">Saya jemput kamu di rumah atau titik temu yang paling nyaman buat kamu. Kamu bisa salat dan bersiap-siap dulu di rumah yaa.</div></div></div>
-        <div class="event"><div class="time">13.15</div><div class="dot">♡</div><div><div class="event-title">Lunch &amp; little talks</div><div class="event-desc">Makan siang dan ngobrol santai di Roemah Teh.</div></div></div>
-        <div class="event"><div class="time">14.45</div><div class="dot">♡</div><div><div class="event-title">A little memory</div><div class="event-desc">Photobox di Photohookie atau Fotohappi, biar ada kenangan yang bisa kita simpan.</div></div></div>
-        <div class="event"><div class="time">15.30</div><div class="dot">♡</div><div><div class="event-title">Coffee &amp; dessert</div><div class="event-desc">Ngopi, cari dessert atau jajanan sambil menikmati waktu bersama.</div></div></div>
-        <div class="event"><div class="time">16.30</div><div class="dot">♡</div><div><div class="event-title">Time to head home</div><div class="event-desc">Perjalanan pulang, supaya kamu bisa sampai rumah sebelum Magrib.</div></div></div>
-      </div>
+
+      <ol class="timeline">
+        <li class="event">
+          <time class="time">12.15</time><span class="dot" aria-hidden="true">♡</span>
+          <div><div class="event-title">Let's meet</div><div class="event-desc">Saya jemput kamu di rumah atau titik temu yang paling nyaman buat kamu. Kamu bisa salat dan bersiap-siap dulu di rumah yaa.</div></div>
+        </li>
+        <li class="event">
+          <time class="time">13.15</time><span class="dot" aria-hidden="true">♡</span>
+          <div><div class="event-title">Lunch &amp; little talks</div><div class="event-desc">Makan siang dan ngobrol santai di Roemah Teh.</div></div>
+        </li>
+        <li class="event">
+          <time class="time">14.45</time><span class="dot" aria-hidden="true">♡</span>
+          <div><div class="event-title">A little memory</div><div class="event-desc">Photobox di Photohookie atau Fotohappi, biar ada kenangan yang bisa kita simpan.</div></div>
+        </li>
+        <li class="event">
+          <time class="time">15.30</time><span class="dot" aria-hidden="true">♡</span>
+          <div><div class="event-title">Coffee &amp; dessert</div><div class="event-desc">Ngopi, cari dessert atau jajanan sambil menikmati waktu bersama.</div></div>
+        </li>
+        <li class="event">
+          <time class="time">16.30</time><span class="dot" aria-hidden="true">♡</span>
+          <div><div class="event-title">Time to head home</div><div class="event-desc">Perjalanan pulang, supaya kamu bisa sampai rumah sebelum Magrib.</div></div>
+        </li>
+      </ol>
+
       <div class="note">♡ Saya sudah memperhitungkan perjalanan dan menyediakan sedikit waktu cadangan supaya kita nggak perlu terburu-buru. Jadwal ini masih fleksibel, jadi bisa kita sesuaikan bersama.</div>
     </section>
 
-    <section class="card hidden" id="preferences">
+    <!-- Penutup: arahan menjawab lewat WhatsApp -->
+    <section class="card closing" id="closing" hidden>
       <div class="eyebrow">your thoughts matter</div>
-      <h2>What would you like?</h2>
-      <p class="pref-intro">Saya juga ingin tahu apa yang kamu suka. Boleh pilih atau tulis apa pun yang ingin kamu sampaikan. No pressure, yaa. ♡</p>
+      <h2>Let me know, yaa ♡</h2>
 
-      <div class="field">
-        <label>♡ Tempat atau suasana yang kamu sukai?</label>
-        <div class="choices" data-group="place">
-          <button class="chip" type="button">Cozy &amp; calm</button>
-          <button class="chip" type="button">Outdoor</button>
-          <button class="chip" type="button">Cafe hopping</button>
-          <button class="chip" type="button">Surprise me!</button>
-        </div>
+      <p>Kalau kamu suka dengan rencananya, atau ada tempat, makanan, dan hal lain yang ingin kamu ubah atau tambahkan, kabari saya lewat WhatsApp saja yaa.</p>
+      <p>Tidak perlu mengisi apa-apa di sini. Balas saja pesan saya dengan jawaban kamu, sesingkat apa pun.</p>
+
+      <div class="reply-hint">
+        Kalau bingung mau jawab apa, boleh pilih salah satu:
+        <em>“I’d love to! ♡” · “Ada yang ingin diubah” · “Belum bisa memastikan”</em>
       </div>
-      <div class="field">
-        <label>♡ Yang paling ingin kamu lakukan?</label>
-        <div class="choices" data-group="activity">
-          <button class="chip" type="button">Photobox</button>
-          <button class="chip" type="button">Kulineran</button>
-          <button class="chip" type="button">Ngobrol santai</button>
-          <button class="chip" type="button">Jalan-jalan</button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="food">♡ Makanan, minuman, atau dessert yang ingin dicoba?</label>
-        <input id="food" type="text" placeholder="Tulis keinginan kamu di sini...">
-      </div>
-      <div class="field">
-        <label for="other">♡ Ada tempat, ide, atau hal lain yang ingin diubah/tambahkan?</label>
-        <textarea id="other" placeholder="Saya terbuka dengan ide kamu..."></textarea>
-      </div>
-      <div class="field">
-        <label for="response">♡ Bagaimana menurut kamu tentang rencana ini?</label>
-        <div class="choices" data-group="response">
-          <button class="chip" type="button">I’d love to! ♡</button>
-          <button class="chip" type="button">Ada yang ingin diubah</button>
-          <button class="chip" type="button">Belum bisa memastikan</button>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn" id="saveBtn" type="button">Simpan preferensi ♡</button>
-        <button class="btn secondary" id="copyBtn" type="button">Salin jawaban</button>
-      </div>
-      <div class="toast" id="toast" role="status"></div>
-      <p class="pref-intro" style="margin-top:18px">Kamu juga boleh menyampaikan pendapat langsung lewat chat. Yang penting kita sama-sama nyaman. 🤍</p>
+
+      <a class="btn" id="waBtn" target="_blank" rel="noopener" hidden>Balas lewat WhatsApp</a>
+      <p class="sign">Yang penting kita sama-sama nyaman. 🤍</p>
     </section>
 
     <div class="footer">made with a little thought &amp; lots of care ♡</div>
   </main>
-<script>
-  const envelope = document.getElementById('envelope');
-  const invitation = document.getElementById('invitation');
-  const preferences = document.getElementById('preferences');
-  const tapText = document.getElementById('tapText');
 
-  envelope.addEventListener('click', () => {
-    if (envelope.classList.contains('open')) return;
-    envelope.classList.add('open');
-    tapText.textContent = 'A little invitation, just for you ♡';
-    setTimeout(() => {
-      invitation.classList.remove('hidden');
-      invitation.classList.add('show');
-      preferences.classList.remove('hidden');
-      preferences.classList.add('show');
-      invitation.scrollIntoView({behavior:'smooth',block:'start'});
-    }, 850);
-  });
+  <script>
+    (function () {
+      'use strict';
 
-  document.querySelectorAll('.choices').forEach(group => {
-    group.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('selected');
+      /* ===== PENGATURAN ===== */
+      // Opsional: nomor WhatsApp kamu (format 62812xxxxxxx, tanpa + atau spasi).
+      // Kalau diisi, muncul tombol "Balas lewat WhatsApp". Kalau kosong, hanya kalimat arahan yang tampil.
+      var WHATSAPP = '';
+      var WA_MESSAGE = 'Halo, aku sudah buka undangannya ♡';
+      /* ====================== */
+
+      var $ = function (sel) { return document.querySelector(sel); };
+      var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      var hero     = $('#hero');
+      var envelope = $('#envelope');
+      var tapText  = $('#tapText');
+      var cards    = [$('#invitation'), $('#closing')];
+
+      function reveal(el) { el.hidden = false; el.classList.add('show'); }
+
+      envelope.addEventListener('click', function () {
+        if (envelope.classList.contains('open')) return;
+        hero.classList.add('is-open');
+        envelope.classList.add('open');
+        envelope.setAttribute('aria-expanded', 'true');
+        tapText.textContent = 'A little invitation, just for you ♡';
+        setTimeout(function () {
+          cards.forEach(reveal);
+          cards[0].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }, 850);
       });
-    });
-  });
 
-  function collectAnswers(){
-    const result = {};
-    document.querySelectorAll('.choices').forEach(group => {
-      const key = group.dataset.group;
-      result[key] = [...group.querySelectorAll('.chip.selected')].map(x => x.textContent.trim());
-    });
-    result.food = document.getElementById('food').value.trim();
-    result.other = document.getElementById('other').value.trim();
-    return result;
-  }
-  function answerText(){
-    const a = collectAnswers();
-    return `Preferensi Rista ♡\n\nTempat/suasana: ${a.place.join(', ') || '-'}\nAktivitas: ${a.activity.join(', ') || '-'}\nMakanan/minuman/dessert: ${a.food || '-'}\nIde atau perubahan: ${a.other || '-'}\nRespons: ${a.response.join(', ') || '-'}`;
-  }
-  function showToast(message){
-    const toast = document.getElementById('toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-  }
-  document.getElementById('saveBtn').addEventListener('click', () => {
-    const data = collectAnswers();
-    try { localStorage.setItem('ristaInvitationPreferences', JSON.stringify(data)); } catch(e) {}
-    showToast('Preferensi tersimpan di perangkat ini. Kamu juga bisa menyalin jawaban untuk dikirim lewat chat. ♡');
-  });
-  document.getElementById('copyBtn').addEventListener('click', async () => {
-    const text = answerText();
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('Jawaban berhasil disalin. Tinggal kirim lewat chat yaa! ♡');
-    } catch(e) {
-      const area = document.createElement('textarea');
-      area.value = text; document.body.appendChild(area); area.select();
-      document.execCommand('copy'); area.remove();
-      showToast('Jawaban disalin. ♡');
-    }
-  });
-</script>
+      if (WHATSAPP) {
+        var wa = $('#waBtn');
+        wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(WA_MESSAGE);
+        wa.hidden = false;
+      }
+    })();
+  </script>
 </body>
 </html>
